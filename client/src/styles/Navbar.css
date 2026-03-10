@@ -1,0 +1,92 @@
+  .bh-container {
+    width: 100%;
+    max-width: 1420px;
+    margin: 0 auto;
+    padding: 0 2.5rem;
+  }
+  
+  .bh-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    backdrop-filter: blur(18px);
+    background: rgba(255, 247, 242, 0.85);
+    border-bottom: 1px solid rgba(206, 170, 141, 0.25);
+  }
+  
+  .bh-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem 0.5rem;
+    gap: 1rem;
+  }
+  
+  .bh-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  
+  .bh-logo-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 1.2rem;
+    background: radial-gradient(circle at 30% 30%, #fff7f2, #e0b89a);
+    box-shadow: 0 8px 20px rgba(109, 59, 34, 0.25);
+  }
+  
+  .bh-logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+  
+  .bh-logo-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  
+  .bh-logo-subtitle {
+    font-size: 0.75rem;
+    color: #8b5b42;
+  }
+  
+  .bh-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  
+  .bh-nav button {
+    border: none;
+    background: transparent;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #5b372b;
+    cursor: pointer;
+    padding: 0.35rem 0.5rem;
+    border-radius: 999px;
+    transition: background-color 0.18s ease, color 0.18s ease,
+      transform 0.08s ease;
+  }
+  
+  .bh-nav button:hover {
+    background: rgba(248, 219, 199, 0.9);
+    transform: translateY(-1px);
+  }
+  
+  .bh-nav-cta {
+    background: linear-gradient(135deg, #f4a88a, #e08c74);
+    color: #fff;
+    padding-inline: 1.1rem !important;
+    box-shadow: 0 6px 16px rgba(199, 104, 72, 0.35);
+  }
+  
+  .bh-nav-cta:hover {
+    background: linear-gradient(135deg, #f7b79a, #e8997f);
+  }

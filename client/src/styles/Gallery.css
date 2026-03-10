@@ -1,0 +1,268 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ─── Gallery Section ─────────────────────────────────────── */
+.bh-gallery {
+  background-color: var(--choco-dark);
+  margin-top: 100px;
+  padding: 80px 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.bh-gallery::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(201, 139, 92, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ─── Header ──────────────────────────────────────────────── */
+.bh-gallery-header {
+  text-align: center;
+  margin-bottom: 56px;
+  padding: 0 24px;
+}
+
+.bh-gallery-tag {
+  display: inline-block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: rgba(201, 139, 92, 0.12);
+  border: 1px solid rgba(201, 139, 92, 0.25);
+  padding: 6px 16px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+}
+
+.bh-gallery-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 600;
+  color: var(--cream-bg);
+  margin: 0 0 14px;
+  line-height: 1.2;
+}
+
+.bh-gallery-header h2 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.bh-gallery-header p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 300;
+  color: rgba(255, 246, 236, 0.6);
+  max-width: 420px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ─── Marquee Track ───────────────────────────────────────── */
+.bh-marquee-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Fade edges */
+.bh-marquee-wrapper::before,
+.bh-marquee-wrapper::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.bh-marquee-wrapper::before {
+  left: 0;
+  background: linear-gradient(to right, var(--choco-dark), transparent);
+}
+
+.bh-marquee-wrapper::after {
+  right: 0;
+  background: linear-gradient(to left, var(--choco-dark), transparent);
+}
+
+.bh-marquee-row {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+}
+
+.bh-marquee-row--forward {
+  animation: marquee-forward 35s linear infinite;
+}
+
+.bh-marquee-row--reverse {
+  animation: marquee-reverse 40s linear infinite;
+}
+
+.bh-marquee-row:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-forward {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-reverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+/* ─── Gallery Card ────────────────────────────────────────── */
+.bh-gallery-card {
+  position: relative;
+  width: 260px;
+  height: 320px;
+  border-radius: 20px;
+  overflow: hidden;
+  flex-shrink: 0;
+  cursor: pointer;
+  border: 1px solid rgba(201, 139, 92, 0.15);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+              border-color 0.3s ease;
+}
+
+.bh-gallery-card:hover {
+  transform: scale(1.04) translateY(-4px);
+  border-color: rgba(201, 139, 92, 0.5);
+}
+
+.bh-gallery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.6s ease;
+  display: block;
+}
+
+.bh-gallery-card:hover img {
+  transform: scale(1.08);
+}
+
+/* Overlay */
+.bh-gallery-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(74, 47, 35, 0.92) 0%,
+    rgba(74, 47, 35, 0.3) 45%,
+    transparent 70%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.bh-gallery-card:hover .bh-gallery-card-overlay {
+  opacity: 1;
+}
+
+.bh-gallery-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cream-bg);
+  margin: 0 0 6px;
+}
+
+.bh-gallery-card-tag {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Shimmer loading placeholder */
+.bh-gallery-card.loading {
+  background: linear-gradient(
+    90deg,
+    rgba(107, 68, 51, 0.4) 0%,
+    rgba(201, 139, 92, 0.15) 50%,
+    rgba(107, 68, 51, 0.4) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ─── Empty / Error State ─────────────────────────────────── */
+.bh-gallery-empty {
+  text-align: center;
+  padding: 60px 24px;
+  font-family: 'DM Sans', sans-serif;
+  color: rgba(255, 246, 236, 0.4);
+  font-size: 15px;
+}
+
+/* ─── Mobile ──────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .bh-gallery {
+    padding: 60px 0;
+  }
+
+  .bh-gallery-header {
+    margin-bottom: 40px;
+  }
+
+  .bh-gallery-card {
+    width: 200px;
+    height: 250px;
+    border-radius: 16px;
+  }
+
+  .bh-marquee-row {
+    gap: 14px;
+  }
+
+  .bh-marquee-wrapper {
+    gap: 14px;
+  }
+
+  .bh-marquee-wrapper::before,
+  .bh-marquee-wrapper::after {
+    width: 60px;
+  }
+
+  .bh-marquee-row--forward {
+    animation-duration: 25s;
+  }
+
+  .bh-marquee-row--reverse {
+    animation-duration: 30s;
+  }
+}
+
+@media (max-width: 480px) {
+  .bh-gallery-card {
+    width: 160px;
+    height: 200px;
+    border-radius: 14px;
+  }
+
+  .bh-gallery-header h2 {
+    font-size: 1.7rem;
+  }
+}
